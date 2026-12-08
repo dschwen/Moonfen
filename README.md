@@ -1,6 +1,14 @@
 # C64 RPG / Adventure
 
-An Oscar64 C game targeting an EasyFlash cartridge.
+An Oscar64 C game targeting an EasyFlash cartridge: *The Last Guest at
+Moonfen Inn*.
+
+![Title screen](docs/title.png)
+
+To play, download `moonfen-inn.crt` from the latest
+[release](https://github.com/dschwen/cc65-c64-skeleton/releases) and run it
+in VICE (`x64sc moonfen-inn.crt`) or on an EasyFlash cartridge. Saves go to
+a disk in drive 8.
 
 ## Build and run
 

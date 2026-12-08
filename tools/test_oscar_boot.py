@@ -542,10 +542,18 @@ def check(root, monitor, artifacts):
     assert monitor.memory(invite_seen, 1) == b"\0", "PELL_INVITE_SEEN set without reading"
     for letter, code in (("i", 73), ("n", 78), ("v", 86), ("i", 73)):
         press(letter, code)
+    assert input_row(6) == bytes([0x3E, 0x20, 73, 78, 86, 73]), \
+        "INVI not echoed on the input row"
     press("Return", 13)
-    advance_to_prompt(6)
+    # The flag is set after the topic's wait_key, so keep paging until it
+    # lands rather than trusting the prompt row's timing.
+    for _ in range(8):
+        if monitor.memory(invite_seen, 1) == b"\1":
+            break
+        press("space", 32)
     assert monitor.memory(invite_seen, 1) == b"\1", \
         "asking Pell about a carried invitation did not set PELL_INVITE_SEEN"
+    advance_to_prompt(6)
 
     for letter, code in (("z", 90), ("z", 90), ("z", 90), ("z", 90)):
         press(letter, code)
