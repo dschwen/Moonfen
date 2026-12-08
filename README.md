@@ -5,9 +5,10 @@ Moonfen Inn*.
 
 ![Title screen](docs/title.png)
 
-To play, download `moonfen-inn.crt` from the latest
-[release](https://github.com/dschwen/cc65-c64-skeleton/releases) and run it
-in VICE (`x64sc moonfen-inn.crt`) or on an EasyFlash cartridge. Saves go to
+To play, download the cartridge image
+[`moonfen-inn.crt`](https://github.com/dschwen/Moonfen/releases/latest/download/moonfen-inn.crt)
+from the latest [release](https://github.com/dschwen/Moonfen/releases/latest)
+and run it in VICE (`x64sc moonfen-inn.crt`) or on an EasyFlash cartridge. Saves go to
 a disk in drive 8.
 
 ## Build and run
